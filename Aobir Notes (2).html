@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aobir Notes</title>
+<meta name="claude:search" content="Aobir Notes is a phone-friendly notebook website on white graph paper with black and yellow styling. The first page lists students such as Soham. Tapping a student opens their folder of notes, and tapping a note opens it, for example Java increment and decrement notes. It is a read-only site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--grid:#e3e3e3;--tx:#111;--mu:#555;--card:#fff;--bd:#111;--sh:#111;--code:#f3f3f3;--y:#ffd60a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121212;--grid:#262626;--tx:#f5f5f5;--mu:#aaa;--card:#1c1c1c;--bd:#f5f5f5;--sh:#ffd60a;--code:#262626}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121212;--grid:#262626;--tx:#f5f5f5;--mu:#aaa;--card:#1c1c1c;--bd:#f5f5f5;--sh:#ffd60a;--code:#262626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--tx);background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+mark{background:linear-gradient(transparent 52%,var(--y) 52%);color:inherit;padding:0 4px}
+.hero{text-align:center;padding:18px 0 14px}
+.hero h1,.pt{font:700 3.2rem/1.05 Caveat,"Segoe Script","Comic Sans MS",cursive;margin:0}
+.hero p{margin:8px 0 0;color:var(--mu)}
+.pt{font-size:2.6rem;margin:14px 0 16px}
+.list{display:grid;gap:12px;margin:16px 0}
+.card{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:10px;box-shadow:4px 4px 0 var(--sh);text-decoration:none}
+.card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.ic{font-size:1.6rem}
+.nm{flex:1;font-weight:700;line-height:1.3}
+.ct{font-size:.8rem;color:var(--mu);white-space:nowrap}
+.ar{font-size:1.6rem;font-weight:700}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--y);color:#111;border:2px solid var(--bd);border-radius:999px;font-weight:700;text-decoration:none}
+.folder{margin-top:8px;background:var(--card);border:2px solid var(--bd);border-radius:4px 14px 14px 14px;padding:14px;position:relative;margin-top:34px;box-shadow:4px 4px 0 var(--sh)}
+.ftab{position:absolute;top:-30px;left:-2px;background:var(--y);color:#111;border:2px solid var(--bd);border-bottom:0;border-radius:10px 10px 0 0;padding:3px 14px;font-weight:700}
+.ftab small{font-weight:400}
+.folder .list{margin:0}
+.empty{color:var(--mu);font-style:italic;margin:4px 0}
+.btn{min-height:48px;padding:0 18px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:700 1rem system-ui,sans-serif;cursor:pointer}
+.btn.y{background:var(--y);color:#111}
+.btn.wide{width:100%;margin-top:6px;border-style:dashed}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0;min-height:48px;padding:0 12px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+#msg{color:var(--mu);font-size:.85rem}
+.sheet{background:var(--card);border:2px solid var(--bd);border-radius:10px;box-shadow:4px 4px 0 var(--sh);padding:18px 16px;overflow-wrap:anywhere}
+#ed{width:100%;min-height:65vh;padding:12px;border:2px solid var(--bd);border-radius:10px;background:var(--code);color:var(--tx);font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.sheet h1{font:700 2.3rem/1.15 Caveat,cursive;margin:0 0 8px}
+.sheet h2{font:700 1.8rem/1.2 Caveat,cursive;margin:28px 0 6px;border-bottom:3px solid var(--y)}
+.sheet h3{font:700 1.4rem/1.2 Caveat,cursive;margin:20px 0 4px}
+.sheet p{margin:6px 0}
+.sheet li{margin:3px 0}
+pre{background:var(--code);border:2px dashed var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+pre code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:none;padding:0;overflow-wrap:normal}
+pre.out{background:var(--y);color:#111;border:2px solid #111;box-shadow:3px 3px 0 #111;max-width:260px}
+.tag{display:block;font:700 1.15rem Caveat,cursive;margin-bottom:2px}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+.tw{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:2px solid var(--bd);padding:5px 10px;text-align:left;white-space:nowrap}
+th{background:var(--y);color:#111}
+hr{border:0;border-top:3px dashed var(--bd);margin:26px 0}
+@media(min-width:600px){.sheet{padding:26px 30px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/markdown" id="src">
+# JAVA NOTES – INCREMENT AND DECREMENT
+**Class 7 Level** | **Easy to Understand**
+
+## 1. What is Increment?
+**Increment means increasing the value of a variable by 1.** In Java, we use the `++` operator.
+
+```java
+int a = 5;
+a++;
+System.out.println(a);
+```
+```text
+6
+```
+1. First, `a = 5`.
+2. `a++` increases the value of `a` by 1.
+3. So, `a = 6`. The output is `6`.
+
+## 2. What is Decrement?
+**Decrement means decreasing the value of a variable by 1.** In Java, we use the `--` operator.
+
+```java
+int a = 5;
+a--;
+System.out.println(a);
+```
+```text
+4
+```
+1. First, `a = 5`.
+2. `a--` decreases the value of `a` by 1.
+3. So, `a = 4`. The output is `4`.
+
+## 3. Types of Increment and Decrement
+There are two types: pre and post.
+
+### A. Pre-Increment (`++a`)
+The value is increased first, then used.
+
+```java
+int a = 5;
+int b = ++a;
+System.out.println(a);
+System.out.println(b);
+```
+```text
+6
+6
+```
+- `++a` increases `a` to 6, then 6 is stored in `b`.
+- Therefore, `a = 6` and `b = 6`.
+
+### B. Post-Increment (`a++`)
+The old value is used first, then increased.
+
+```java
+int a = 5;
+int b = a++;
+System.out.println(a);
+System.out.println(b);
+```
+```text
+6
+5
+```
+- First, the old value 5 is stored in `b`.
+- Then `a` increases to 6. Therefore, `a = 6` and `b = 5`.
+
+### C. Pre-Decrement (`--a`)
+The value is decreased first, then used.
+
+```java
+int a = 5;
+int b = --a;
+System.out.println(a);
+System.out.println(b);
+```
+```text
+4
+4
+```
+
+### D. Post-Decrement (`a--`)
+The old value is used first, then decreased.
+
+```java
+int a = 5;
+int b = a--;
+System.out.println(a);
+System.out.println(b);
+```
+```text
+4
+5
+```
+
+## 4. Easy Tricks to Remember
+| Operator | Meaning | Type |
+|---|---|---|
+| `++a` | Increase first | Pre-Increment |
+| `a++` | Use first, increase later | Post-Increment |
+| `--a` | Decrease first | Pre-Decrement |
+| `a--` | Use first, decrease later | Post-Decrement |
+
+**Remember:**
+- `++` means add 1. `--` means subtract 1.
+- Pre means first. Post means later.
+
+---
+
+# PART A – EASY LEVEL
+**Solve these 5 questions and find the output.**
+
+### Q1
+```java
+int a = 10;
+a++;
+System.out.println(a);
+```
+### Q2
+```java
+int a = 20;
+a--;
+System.out.println(a);
+```
+### Q3
+```java
+int x = 5;
+int y = ++x;
+System.out.println(x);
+System.out.println(y);
+```
+### Q4
+```java
+int x = 8;
+int y = x++;
+System.out.println(x);
+System.out.println(y);
+```
+### Q5
+```java
+int a = 15;
+int b = --a;
+System.out.println(a);
+System.out.println(b);
+```
+
+---
+
+# PART B – STEP-BY-STEP EXAMPLES
+
+## Example 1
+```java
+int a = 10;
+int b = a++;
+int c = ++a;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+```
+| Step | Operation | a | b | c |
+|---|---|---:|---:|---:|
+| 1 | Initial value | 10 | – | – |
+| 2 | `b = a++` | 11 | 10 | – |
+| 3 | `c = ++a` | 12 | 10 | 12 |
+
+```text
+12
+10
+12
+```
+
+## Example 2
+```java
+int x = 5;
+int y = x--;
+int z = --x;
+System.out.println(x);
+System.out.println(y);
+System.out.println(z);
+```
+| Step | Operation | x | y | z |
+|---|---|---:|---:|---:|
+| 1 | Initial value | 5 | – | – |
+| 2 | `y = x--` | 4 | 5 | – |
+| 3 | `z = --x` | 3 | 5 | 3 |
+
+```text
+3
+5
+3
+```
+
+## Example 3
+```java
+int a = 7;
+int b = ++a;
+int c = b++;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+```
+| Step | Operation | a | b | c |
+|---|---|---:|---:|---:|
+| 1 | Initial value | 7 | – | – |
+| 2 | `b = ++a` | 8 | 8 | – |
+| 3 | `c = b++` | 8 | 9 | 8 |
+
+```text
+8
+9
+8
+```
+
+## Example 4
+```java
+int p = 10;
+int q = --p;
+int r = p++;
+System.out.println(p);
+System.out.println(q);
+System.out.println(r);
+```
+| Step | Operation | p | q | r |
+|---|---|---:|---:|---:|
+| 1 | Initial value | 10 | – | – |
+| 2 | `q = --p` | 9 | 9 | – |
+| 3 | `r = p++` | 10 | 9 | 9 |
+
+```text
+10
+9
+9
+```
+
+---
+
+# PART C – MEDIUM LEVEL
+**Find the output of each program.**
+
+### Q1
+```java
+int a = 10;
+int b = ++a;
+int c = a++;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+```
+### Q2
+```java
+int x = 15;
+int y = x--;
+int z = --x;
+System.out.println(x);
+System.out.println(y);
+System.out.println(z);
+```
+### Q3
+```java
+int a = 5;
+int b = 3;
+a++;
+b--;
+int c = ++a + b++;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+```
+### Q4
+```java
+int p = 8;
+int q = 4;
+int r = p++ + ++q;
+System.out.println(p);
+System.out.println(q);
+System.out.println(r);
+```
+### Q5
+```java
+int a = 20;
+int b = a--;
+int c = --b;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+```
+
+---
+
+# PART D – HARD LEVEL
+**These questions require careful thinking. Solve them step by step.**
+
+### Q1
+```java
+int a = 5;
+int b = 10;
+int c = ++a + b++;
+int d = a-- + --b;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+System.out.println(d);
+```
+### Q2
+```java
+int x = 10;
+int y = 5;
+int z = x++ + ++y + --x;
+System.out.println(x);
+System.out.println(y);
+System.out.println(z);
+```
+### Q3
+```java
+int a = 4;
+int b = 6;
+int c = a++ + b--;
+int d = ++a + --b;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+System.out.println(d);
+```
+### Q4
+```java
+int p = 10;
+int a = p++;
+int b = ++p;
+int c = p--;
+int d = --p;
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+System.out.println(d);
+System.out.println(p);
+```
+### Q5
+```java
+int x = 3;
+int y = 7;
+int a = ++x + y--;
+int b = x++ + --y;
+int c = --x + ++y;
+System.out.println(x);
+System.out.println(y);
+System.out.println(a);
+System.out.println(b);
+System.out.println(c);
+```
+
+---
+
+## Important Exam Tips
+1. Always write the initial value first.
+2. For pre-increment or pre-decrement, change the value before using it.
+3. For post-increment or post-decrement, use the old value before changing it.
+4. Solve each line one by one. Do not try to calculate everything at once.
+
+**Study tip:** First complete the Easy Level, then Medium Level, and finally Hard Level.
+</script>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},app=$('app');
+var ORIG=$('src').textContent.trim();
+/* Students and notes live here. Only Claude updates them on request. */
+var S={students:[{name:'Soham',files:[{id:'java',t:'Java increment and decrement notes',md:ORIG}]}]},adding=null,editing=false;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function inl(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
+function md(src){
+  var L=src.split('\n'),h='',i=0,m,LI=/^(- |\d+\. )/;
+  while(i<L.length){
+    var l=L[i];
+    if(l.indexOf('```')===0){
+      var lang=l.slice(3).trim(),c=[];i++;
+      while(i<L.length&&L[i].indexOf('```')!==0){c.push(L[i]);i++}
+      i++;var o=lang==='text';
+      h+='<pre'+(o?' class="out"><span class="tag">Output</span>':'>')+'<code>'+esc(c.join('\n'))+'</code></pre>';continue;
+    }
+    if((m=l.match(/^(#{1,3}) (.*)/))){h+='<h'+m[1].length+'>'+inl(m[2])+'</h'+m[1].length+'>';i++;continue}
+    if(/^---+$/.test(l)){h+='<hr>';i++;continue}
+    if(l.charAt(0)==='|'){
+      var r=[];while(i<L.length&&L[i].charAt(0)==='|'){r.push(L[i]);i++}
+      var cl=function(x){return x.replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()})};
+      h+='<div class="tw"><table><thead><tr>'+cl(r[0]).map(function(c){return '<th>'+inl(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+        r.slice(2).map(function(x){return '<tr>'+cl(x).map(function(c){return '<td>'+inl(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';continue;
+    }
+    if(LI.test(l)){
+      var t=/^\d/.test(l)?'ol':'ul',it=[];
+      while(i<L.length&&LI.test(L[i])){it.push(L[i].replace(LI,''));i++}
+      h+='<'+t+'>'+it.map(function(x){return '<li>'+inl(x)+'</li>'}).join('')+'</'+t+'>';continue;
+    }
+    if(!l.trim()){i++;continue}
+    var p=[];
+    while(i<L.length&&L[i].trim()&&!/^(```|#|\||- |\d+\. |---)/.test(L[i])){p.push(L[i]);i++}
+    if(!p.length){i++;continue}
+    h+='<p>'+inl(p.join(' '))+'</p>';
+  }
+  return h;
+}
+function card(href,ic,nm,ct){return '<a class="card" href="'+href+'"><span class="ic">'+ic+'</span><span class="nm">'+esc(nm)+'</span>'+(ct?'<span class="ct">'+ct+'</span>':'')+'<span class="ar">›</span></a>'}
+function route(){
+  var h=location.hash.slice(1),m;
+  if((m=h.match(/^student-(\d+)$/))&&S.students[+m[1]])return {v:'s',s:+m[1]};
+  if((m=h.match(/^note-(\d+)-(\d+)$/))&&S.students[+m[1]]&&S.students[+m[1]].files[+m[2]])return {v:'n',s:+m[1],f:+m[2]};
+  return {v:'h'};
+}
+function render(){
+  var R=route(),h='';
+  if(R.v==='h'){
+    h='<header class="hero"><h1><mark>Aobir Notes</mark></h1><p>Tap a student to open their notes</p></header><div class="list">';
+    S.students.forEach(function(st,i){h+=card('#student-'+i,'🎒',st.name,st.files.length+(st.files.length===1?' note':' notes'))});
+    h+='</div>';
+  }else if(R.v==='s'){
+    var st=S.students[R.s];
+    h='<a class="back" href="#home">← All students</a><h1 class="pt"><mark>'+esc(st.name)+'</mark></h1><div class="folder"><div class="ftab">📂 '+esc(st.name)+' <small>folder</small></div><div class="list">';
+    st.files.forEach(function(f,i){h+=card('#note-'+R.s+'-'+i,'📄',f.t)});
+    if(!st.files.length)h+='<p class="empty">No notes in this folder yet.</p>';
+    h+='</div></div>';
+  }else{
+    var f=S.students[R.s].files[R.f];
+    h='<a class="back" href="#student-'+R.s+'">← '+esc(S.students[R.s].name)+'’s folder</a><div class="tools"></div><article class="sheet">'+md(f.md)+'</article>';
+  }
+  app.innerHTML=h;
+}
+window.addEventListener('hashchange',function(){adding=null;editing=false;render();window.scrollTo(0,0)});
+render();
+})();
+</script>
+</body>
+</html>
